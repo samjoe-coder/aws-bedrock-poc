@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create account | Department Knowledge Chatbot POC</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body data-page="signup">
+    <div class="auth-layout">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-badge mono">KB</div>
+          <div class="brand-copy">
+            <h1>Create a demo user</h1>
+            <p>Select department access and confirm your email.</p>
+          </div>
+        </div>
+        <div class="inline-actions">
+          <a class="button ghost" href="index.html">Home</a>
+          <button class="button secondary" data-action="signin">Already have an account</button>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="notice">
+          <strong>POC note</strong>
+          <p class="subtle">Requested departments are auto-granted after email confirmation for demo purposes. A production rollout should require approval or an authoritative identity source.</p>
+        </div>
+
+        <form id="signup-form" class="form-grid" style="margin-top: 1.25rem;">
+          <div class="form-grid two">
+            <div class="field">
+              <label for="signup-email">Work email</label>
+              <input id="signup-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="signup-password">Password</label>
+              <input id="signup-password" name="password" type="password" autocomplete="new-password" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="signup-password-confirm">Confirm password</label>
+            <input id="signup-password-confirm" name="passwordConfirm" type="password" autocomplete="new-password" required>
+          </div>
+
+          <div class="field">
+            <label>Requested department access</label>
+            <div class="checkbox-grid" id="department-checkboxes">
+              <label class="checkbox-card"><input type="checkbox" value="hr"><span><strong>HR</strong><span class="subtle">Policies, benefits, performance, and people operations.</span></span></label>
+              <label class="checkbox-card"><input type="checkbox" value="engineering"><span><strong>Engineering</strong><span class="subtle">Deployments, runbooks, architecture, and delivery practices.</span></span></label>
+              <label class="checkbox-card"><input type="checkbox" value="it"><span><strong>IT</strong><span class="subtle">Devices, VPN, access, and corporate tooling.</span></span></label>
+              <label class="checkbox-card"><input type="checkbox" value="finance"><span><strong>Finance</strong><span class="subtle">Expenses, invoices, budgets, and procurement.</span></span></label>
+            </div>
+          </div>
+
+          <div class="inline-actions">
+            <button class="button" type="submit">Create account</button>
+            <a class="button ghost" href="confirm.html">Already signed up? Confirm code</a>
+          </div>
+        </form>
+
+        <div id="signup-message" class="notice" style="display: none; margin-top: 1rem;"></div>
+      </section>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

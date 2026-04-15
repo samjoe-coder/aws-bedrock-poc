@@ -1,0 +1,16 @@
+.terraform/
+terraform/.terraform/
+terraform/build/
+seed-data/
+terraform.tfvars
+*.auto.tfvars
+*.auto.tfvars.json
+*.tfvars
+*.tfvars.json
+*.tfstate
+*.tfstate.*
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json

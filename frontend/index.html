@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Department Knowledge Chatbot POC</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body data-page="home">
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-badge mono">KB</div>
+          <div class="brand-copy">
+            <h1>Department Knowledge Chatbot</h1>
+            <p>Bedrock, Cognito, Lex, Lambda, and Terraform in one deployable POC.</p>
+          </div>
+        </div>
+        <div class="status-line">
+          <span class="pill mono" id="health-pill">Checking knowledge base</span>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div>
+          <span class="eyebrow">POC Scope</span>
+          <h2>Authenticate, classify, authorize, retrieve, answer.</h2>
+          <p>
+            This demo signs users up through Cognito, classifies department intent with Lex, enforces access in Lambda,
+            and retrieves only authorized department content before Bedrock generates a grounded answer.
+          </p>
+          <div class="actions" style="margin-top: 1.25rem;">
+            <button class="button" data-action="signin">Sign in</button>
+            <a class="button secondary" href="signup.html">Sign up</a>
+            <a class="button ghost" href="chat.html">Open chatbot</a>
+          </div>
+        </div>
+        <div class="hero-side">
+          <article class="notice">
+            <strong>Demo access model</strong>
+            <p class="subtle">Users self-select department access during sign-up. The post-confirmation trigger assigns matching Cognito groups automatically for the POC.</p>
+          </article>
+          <div class="stat-grid">
+            <article>
+              <strong>Auth</strong>
+              <span class="subtle">Cognito user pool and Hosted UI sign-in with PKCE.</span>
+            </article>
+            <article>
+              <strong>Intent</strong>
+              <span class="subtle">Lex determines which department the request appears to target.</span>
+            </article>
+            <article>
+              <strong>Security</strong>
+              <span class="subtle">Authorization is checked before retrieval. Lex never widens access.</span>
+            </article>
+            <article>
+              <strong>RAG</strong>
+              <span class="subtle">Markdown docs are chunked, embedded, and stored in DynamoDB.</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature-grid">
+        <article>
+          <strong>What gets deployed</strong>
+          <p class="subtle">CloudFront static app, Cognito auth, Lex intents, API Gateway, Lambda orchestration, DynamoDB retrieval, and seeded department documents.</p>
+        </article>
+        <article>
+          <strong>How access is enforced</strong>
+          <p class="subtle">Only department partitions the user is authorized for are queried. If intent is low confidence or unauthorized, the request fails closed.</p>
+        </article>
+        <article>
+          <strong>Recommended smoke test</strong>
+          <p class="subtle">Create an Engineering user, ask for a deployment runbook, then ask for John Doe's performance feedback and confirm the restricted response.</p>
+        </article>
+        <article>
+          <strong>Built for extension</strong>
+          <p class="subtle">The team can later swap the DynamoDB retrieval layer for Bedrock Knowledge Bases or a vector database without changing the frontend flow.</p>
+        </article>
+      </section>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

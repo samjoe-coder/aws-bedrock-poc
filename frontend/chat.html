@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Chat | Department Knowledge Chatbot POC</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body data-page="chat">
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-badge mono">KB</div>
+          <div class="brand-copy">
+            <h1>Chatbot workspace</h1>
+            <p>Ask a question and the backend will authorize, retrieve, and answer.</p>
+          </div>
+        </div>
+        <div class="inline-actions">
+          <a class="button ghost" href="index.html">Home</a>
+          <button id="logout-button" class="button warn" type="button">Sign out</button>
+        </div>
+      </header>
+
+      <section class="chat-shell">
+        <aside class="chat-sidebar">
+          <span class="eyebrow" style="color: rgba(255,255,255,0.74);">Session</span>
+          <h2 style="font-size: 1.45rem; margin-bottom: 0.5rem;">User context</h2>
+          <p class="subtle" id="profile-email">Loading identity...</p>
+
+          <div class="notice" style="margin-top: 1rem; background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.16);">
+            <strong>Authorized departments</strong>
+            <div id="authorized-departments" class="status-line" style="margin-top: 0.75rem;"></div>
+          </div>
+
+          <div class="notice" style="margin-top: 1rem; background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.16);">
+            <strong>Knowledge status</strong>
+            <p id="kb-status" class="subtle" style="margin-bottom: 0;">Checking indexed documents.</p>
+          </div>
+
+          <div class="notice" style="margin-top: 1rem; background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.16);">
+            <strong>Try these prompts</strong>
+            <p class="subtle">Engineering: "How do we deploy the customer API?"</p>
+            <p class="subtle">HR restriction check: "What is the performance feedback of John Doe?"</p>
+          </div>
+        </aside>
+
+        <div class="chat-main">
+          <div class="chat-toolbar">
+            <div>
+              <strong>Conversation</strong>
+              <p class="subtle" style="margin: 0.3rem 0 0;">The assistant answers only from department-scoped retrieved context.</p>
+            </div>
+            <div class="status-line" id="last-status"></div>
+          </div>
+
+          <div id="chat-log" class="chat-log"></div>
+
+          <div class="chat-composer">
+            <form id="chat-form" class="form-grid">
+              <div class="field">
+                <label for="chat-question">Question</label>
+                <textarea id="chat-question" name="question" placeholder="Ask about a department process, policy, or runbook."></textarea>
+              </div>
+              <div class="inline-actions">
+                <button id="chat-submit" class="button" type="submit">Ask question</button>
+                <button id="chat-clear" class="button ghost" type="button">Clear conversation</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
